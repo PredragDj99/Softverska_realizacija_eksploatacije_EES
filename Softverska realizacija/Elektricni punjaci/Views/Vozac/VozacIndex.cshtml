@@ -1,0 +1,68 @@
+﻿
+@{
+    ViewBag.Title = "VozacIndex";
+}
+
+<h2>VozacIndex</h2>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vozaci</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" />
+</head>
+<body>
+
+    <div class="container">
+        <div class="d-inline-block">
+            <h2 class="d-inline-block">Administratorska tabla</h2>
+            <h5 class="d-inline-block ml-3">
+                @Html.ActionLink("Log out", "LogOut", "Vozac")
+            </h5>
+        </div>
+    </div>
+
+    <div class="container">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Punjac ID</th>
+                    <th>Vozilo ID</th>
+                    <th>Status</th>
+                    <th>Lokacija X</th>
+                    <th>Lokacija Y</th>
+                    <th>Snaga</th>
+                    <th colspan="2">Dodatne opcije</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var punjac in ViewBag.punjaci)
+                {
+                    <tr>
+                        <td>@punjac.punjacID</td>
+                        <td>@punjac.voziloID</td>
+                        <td>@punjac.status</td>
+                        <td>@punjac.lokacijaX</td>
+                        <td>@punjac.lokacijaY</td>
+                        <td>@punjac.snaga</td>
+                        <td>
+                            @using (Html.BeginForm("OstaviKomentar", "Vozac", new { id = punjac.punjacID }, FormMethod.Post))
+                            {
+                                <input type="text" id="komentar" name="komentar" class="form-control mb-3" />
+                                <button type="submit" class="btn btn-primary">Ostavi komentar</button>
+                            }
+                        </td>
+                        <td>
+                            @using (Html.BeginForm("PrikljuciSeNaPunjac", "Vozac", new { id = punjac.punjacID }, FormMethod.Post))
+                            {
+                                <button type="submit" class="btn btn-primary">Prikljuci se na punjac</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <h5>@ViewBag.komentar</h5><h5>@ViewBag.punjenje</h5>
+</body>
+</html>

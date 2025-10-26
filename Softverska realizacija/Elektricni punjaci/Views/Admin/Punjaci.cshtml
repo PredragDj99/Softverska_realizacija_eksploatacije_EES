@@ -1,0 +1,89 @@
+﻿
+@{
+    ViewBag.Title = "Punjaci";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vozaci</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="container mt-3">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2 class="mb-0">⚙️ Administratorska tabla</h2>
+            <div>
+                @Html.ActionLink("👥 Pogledaj vozace i vozila", "VozaciAkcija", "Admin",
+                    null, new { @class = "btn btn-info mr-2" })
+                @Html.ActionLink("➕ Dodaj novi punjac", "DodajPunjac", "Admin",
+                    null, new { @class = "btn btn-success mr-2" })
+                @Html.ActionLink("📄 Dobavi PDF sa podacima o punjacima", "DobaviPDF", "Admin",
+                    null, new { @class = "btn btn-warning mr-2" })
+                @Html.ActionLink("🚪 Log out", "LogOut", "Admin",
+                    null, new { @class = "btn btn-danger" })
+            </div>
+        </div>
+    </div><br />
+
+          <div class="container mt-4">
+              <h3 class="mb-3">📋 Lista punjača</h3>
+
+              <table class="table table-striped table-hover table-bordered align-middle">
+                  <thead class="table-dark text-center">
+                      <tr>
+                          <th>Punjač ID</th>
+                          <th>Vozilo ID</th>
+                          <th>Status</th>
+                          <th>Lokacija X</th>
+                          <th>Lokacija Y</th>
+                          <th>Snaga (W)</th>
+                          <th>🗨️ Komentari</th>
+                          <th colspan="2">⚙️ Opcije</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      @foreach (var punjac in ViewBag.punjaci)
+                      {
+                          <tr class="text-center">
+                              <td>@punjac.punjacID</td>
+                              <td>@punjac.voziloID</td>
+                              <td>@punjac.status</td>
+                              <td>@punjac.lokacijaX</td>
+                              <td>@punjac.lokacijaY</td>
+                              <td>@punjac.snaga</td>
+                              <td>
+                                  @using (Html.BeginForm("PrikazKomentara", "Admin", new { punjacID = punjac.punjacID }, FormMethod.Post))
+                                  {
+                                      <button type="submit" class="btn btn-info btn-sm">Komentari</button>
+                                  }
+                              </td>
+                              <td>
+                                  @using (Html.BeginForm("ObrisiPunjac", "Admin", new { id = punjac.punjacID }, FormMethod.Post))
+                                  {
+                                      <button type="submit" class="btn btn-danger btn-sm">🗑️ Obriši</button>
+                                  }
+                              </td>
+                              <td>
+                                  @using (Html.BeginForm("IzmeniPunjac", "Admin", new
+                                  {
+                                      punjacId = punjac.punjacID,
+                                      voziloId = punjac.voziloID,
+                                      status = punjac.status,
+                                      lokacijaX = punjac.lokacijaX,
+                                      lokacijaY = punjac.lokacijaY,
+                                      snaga = punjac.snaga
+                                  }, FormMethod.Post))
+                                  {
+                                      <button type="submit" class="btn btn-primary btn-sm">✏️ Izmeni</button>
+                                  }
+                              </td>
+                          </tr>
+                      }
+                  </tbody>
+              </table>
+          </div>
+
+</body>
+</html>

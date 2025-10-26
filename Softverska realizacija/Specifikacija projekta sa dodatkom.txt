@@ -1,0 +1,55 @@
+Web aplikacija za podršku punjenju baterija električnih vozila
+
+ 
+
+Napraviti aplikaciju za podršku punjenju baterija električnih vozila
+
+U aplikaciji postoje dva tipa korisnika: Admin i Vozač.
+
+Neke od akcija koje Admin može da uradi:
+
+• Upravljanje punjačima i korisnicima - Administratori dodaju, uređuju i brišu informacije o punjačima.
+
+• Praćenje statusa punjača i dostupnosti, pregled korisnika i informacija o automobilima.
+
+• Uvid u sve korisnike i njihove profile, detalji o vozilima korisnika, tip automobila, procenat i kapacitet baterije.
+
+Nova funkcionalnost - Administrator ima mogućnost dobavljanja izveštaja o korišćenju 
+punjača
+
+Neke od akcija koje Vozač može da uradi:
+
+• Traženje najbližeg punjača - Na osnovu trenutne geografske lokacije korisnika.
+
+• Pronalaženje optimalne rute - Planiranje optimalne rute do odabranog punjača.
+
+• Pregled svih punjača - na mapi i u listi (uz informacije o punjaču, tipove utičnica, jačinu, lokaciju i dostupnost)
+
+• Rezervacije punjača - Korisnici mogu rezervisati punjač za određeno vreme uz validaciju (potvrda ili upozorenje).
+
+• Priključivanja na punjač i punjenja vozila - priključivanje na punjač i procesa punjenja električnog vozila. Kada se baterija napuni, vozilo se automatski isključuje sa punjača.
+
+Nova funkcionalnost - Vozac može da ostavi komentar o tome kako je zadovoljan uslugom.
+
+
+
+• Osmisliti još bar dve funkcionalnosti.
+
+
+--------------------------------------------
+Proveri jednu po jednu tacku svakako
+
+Admin
+Prva tacka - ODRADJENO
+Druga tacka - ODRADJENO
+Treca tacka - ODRADJENO
+Nova funkcionalnost - ODRADJENO
+
+Vozac
+Prva tacka - ODRADJENO
+Druga tacka - ODRADJENO
+Treca tacka - ODRADJENO
+Cetvrta tacka - ODRADJENO
+Peta tacka - ODRADJENO
+Nova funkcionalnost - ODRADJENO
+

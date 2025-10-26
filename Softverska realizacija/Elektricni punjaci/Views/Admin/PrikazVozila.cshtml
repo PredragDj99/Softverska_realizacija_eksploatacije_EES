@@ -1,0 +1,80 @@
+﻿
+@{
+    ViewBag.Title = "Prikaz vozila";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vozaci</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" />
+</head>
+<body>
+
+    <div class="container mt-3">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2 class="mb-0">⚙️ Administratorska tabla</h2>
+            <div>
+                @Html.ActionLink("🔌 Pogledaj punjače", "PunjaciAkcija", "Admin",
+                    null, new { @class = "btn btn-primary mr-2" })
+                @Html.ActionLink("🚪 Log out", "LogOut", "Home",
+                    null, new { @class = "btn btn-danger" })
+            </div>
+        </div>
+    </div><br />
+
+          <div class="container mt-4">
+              <h3 class="mb-4">👥 Vozači i njihova vozila</h3>
+
+              <table class="table table-bordered table-striped align-middle">
+                  <thead class="table-dark text-center">
+                      <tr>
+                          <th>Korisničko ime</th>
+                          <th>Email</th>
+                          <th>Ime</th>
+                          <th>Prezime</th>
+                          <th>Datum rođenja</th>
+                          <th>Adresa</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      @foreach (var vozac in ViewBag.filtriraniVozaci)
+                      {
+                          <tr>
+                              <td>@vozac.KorisnickoIme</td>
+                              <td>@vozac.Email</td>
+                              <td>@vozac.Ime</td>
+                              <td>@vozac.Prezime</td>
+                              <td>@vozac.DatumRodjenja</td>
+                              <td>@vozac.Adresa</td>
+                          </tr>
+
+                          <tr><td colspan="6"></td></tr>
+
+                          <tr class="table-secondary text-center fw-bold">
+                              <td style="padding-left: 50px;">🚗 ID vozila</td>
+                              <td>🎨 Boja</td>
+                              <td>🔋 Procenat baterije</td>
+                              <td>🚙 Tip automobila</td>
+                              <td colspan="2">⚡ Kapacitet baterije</td>
+                          </tr>
+
+                          foreach (var vozilo in ViewBag.vozila)
+                          {
+                              if (vozilo.voziloID == vozac.voziloID)
+                              {
+                                  <tr class="table-info text-center">
+                                      <td style="padding-left: 50px;">@vozilo.voziloID</td>
+                                      <td>@vozilo.boja</td>
+                                      <td>@vozilo.procenatBaterije %</td>
+                                      <td>@vozilo.tipAutomobila</td>
+                                      <td colspan="2">@vozilo.kapacitetBaterije kWh</td>
+                                  </tr>
+                              }
+                          }
+                      }
+                  </tbody>
+              </table>
+          </div>
+</body>
+</html>

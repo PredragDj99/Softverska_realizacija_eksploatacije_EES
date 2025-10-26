@@ -1,0 +1,158 @@
+Naziv baze "SoftverskaRealizacija"
+
+USE [SoftverskaRealizacija]
+GO
+
+/****** Object:  Table [dbo].[Komentar]    Script Date: 9/30/2025 12:01:43 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Komentar](
+	[KomentarID] [int] IDENTITY(1,1) NOT NULL,
+	[KorisnickoIme] [nvarchar](50) NOT NULL,
+	[PunjacID] [int] NOT NULL,
+	[KorisnickiKomentar] [nvarchar](200) NOT NULL,
+	[Datum] [nvarchar](30) NOT NULL,
+ CONSTRAINT [PK_Komentar] PRIMARY KEY CLUSTERED 
+(
+	[KomentarID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+
+
+
+USE [SoftverskaRealizacija]
+GO
+
+/****** Object:  Table [dbo].[Korisnik]    Script Date: 9/30/2025 12:02:20 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Korisnik](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[KorisnickoIme] [varchar](50) NOT NULL,
+	[Email] [varchar](50) NOT NULL,
+	[Lozinka] [varchar](65) NOT NULL,
+	[Ime] [varchar](50) NOT NULL,
+	[Prezime] [varchar](50) NOT NULL,
+	[DatumRodjenja] [varchar](50) NOT NULL,
+	[Adresa] [varchar](50) NOT NULL,
+	[TipKorisnika] [varchar](50) NOT NULL,
+ CONSTRAINT [PK_Korisnik] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+
+
+
+USE [SoftverskaRealizacija]
+GO
+
+/****** Object:  Table [dbo].[Punjac]    Script Date: 9/30/2025 12:02:39 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Punjac](
+	[PunjacID] [int] IDENTITY(1,1) NOT NULL,
+	[VoziloID] [int] NOT NULL,
+	[Status] [nvarchar](50) NOT NULL,
+	[LokacijaX] [float] NOT NULL,
+	[LokacijaY] [float] NOT NULL,
+	[Snaga] [int] NOT NULL,
+ CONSTRAINT [PK_Punjac] PRIMARY KEY CLUSTERED 
+(
+	[PunjacID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+
+
+
+
+USE [SoftverskaRealizacija]
+GO
+
+/****** Object:  Table [dbo].[RezervacijaPunjaca]    Script Date: 9/30/2025 12:02:55 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[RezervacijaPunjaca](
+	[RezervacijaID] [int] IDENTITY(1,1) NOT NULL,
+	[PunjacID] [int] NOT NULL,
+	[RezervisanoOd] [nchar](50) NOT NULL,
+	[RezervisanoDo] [nchar](50) NOT NULL
+) ON [PRIMARY]
+GO
+
+
+
+
+
+
+USE [SoftverskaRealizacija]
+GO
+
+/****** Object:  Table [dbo].[Vozac]    Script Date: 9/30/2025 12:03:09 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Vozac](
+	[VozacID] [int] IDENTITY(1,1) NOT NULL,
+	[VoziloID] [int] NOT NULL,
+	[EmailKorisnika] [varchar](50) NOT NULL,
+ CONSTRAINT [PK_Vozac] PRIMARY KEY CLUSTERED 
+(
+	[VozacID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+
+
+
+
+USE [SoftverskaRealizacija]
+GO
+
+/****** Object:  Table [dbo].[Vozilo]    Script Date: 9/30/2025 12:03:23 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Vozilo](
+	[VoziloID] [int] IDENTITY(1,1) NOT NULL,
+	[Boja] [varchar](50) NOT NULL,
+	[ProcenatBaterije] [int] NOT NULL,
+	[TipAutomobila] [varchar](50) NOT NULL,
+	[KapacitetBaterije] [int] NOT NULL,
+ CONSTRAINT [PK_Vozilo] PRIMARY KEY CLUSTERED 
+(
+	[VoziloID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+

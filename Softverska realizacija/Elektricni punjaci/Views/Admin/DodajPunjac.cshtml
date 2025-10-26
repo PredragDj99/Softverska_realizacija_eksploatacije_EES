@@ -1,0 +1,55 @@
+﻿
+@{
+    ViewBag.Title = "Dodaj punjac";
+}
+
+<div class="container mt-3">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2 class="mb-0">🛠️ Izmeni punjač</h2>
+        <div>
+            @Html.ActionLink("📋 Spisak korisnika i punjača", "Index", "Admin", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+</div><br />
+
+
+@using (Html.BeginForm("PotvrdiDodavanje", "Admin", FormMethod.Post, new { id = "dodajForm" }))
+    {
+        <div class="mb-3">
+            <input type="hidden" id="punjacID" name="punjacID" value="@ViewBag.punjacID" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label for="voziloID" class="form-label">🚗 Vozilo ID:</label>
+            <input id="voziloID" name="voziloID" value="@ViewBag.voziloID" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label for="status" class="form-label">📶 Status:</label>
+            <input type="text" id="status" name="status" value="@ViewBag.status" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label for="lokacijaX" class="form-label">📍 Lokacija X:</label>
+            <input type="text" id="lokacijaX" name="lokacijaX" value="@ViewBag.lokacijaX" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label for="lokacijaY" class="form-label">📍 Lokacija Y:</label>
+            <input type="text" id="lokacijaY" name="lokacijaY" value="@ViewBag.lokacijaY" class="form-control" />
+        </div>
+
+        <div class="mb-4">
+            <label for="snaga" class="form-label">⚡ Snaga (kW):</label>
+            <input type="number" id="snaga" name="snaga" value="@ViewBag.snaga" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-success">💾 Sačuvaj izmene</button>
+
+        if (ViewBag.uspesno != null)
+        {
+            <div class="alert alert-success mt-4" role="alert">
+                ✅ @ViewBag.uspesno
+            </div>
+        }
+}

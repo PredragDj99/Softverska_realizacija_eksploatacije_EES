@@ -1,0 +1,58 @@
+﻿
+@{
+    ViewBag.Title = "Prikaz komentara";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Komentari</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" />
+</head>
+<body>
+
+    <div class="container mt-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center">
+            <div class="d-flex flex-wrap gap-2">
+                @Html.ActionLink("👥 Pogledaj vozace i vozila", "VozaciAkcija", "Admin",
+                    null, new { @class = "btn btn-info" })
+                @Html.ActionLink("➕ Dodaj novi punjac", "DodajPunjac", "Admin",
+                    null, new { @class = "btn btn-success" })
+                @Html.ActionLink("📄 Dobavi PDF sa podacima o punjacima", "DobaviPDF", "Admin",
+                    null, new { @class = "btn btn-warning" })
+                @Html.ActionLink("🚪 Log out", "LogOut", "Admin",
+                    null, new { @class = "btn btn-danger" })
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <h3 class="mb-3">🗨️ Komentari korisnika</h3>
+
+        <table class="table table-striped table-hover table-bordered align-middle">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th>#</th>
+                    <th>👤 Korisničko ime</th>
+                    <th>🔌 Punjač ID</th>
+                    <th>💬 Komentar</th>
+                    <th>📅 Datum</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var komentar in ViewBag.komentari)
+                {
+                    <tr class="text-center">
+                        <td>@komentar.KomentarId</td>
+                        <td>@komentar.KorisnickoIme</td>
+                        <td>@komentar.PunjacId</td>
+                        <td class="text-start">@komentar.KorisnickiKomentar</td>
+                        <td>@komentar.Datum</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+﻿@model List<Elektricni_punjaci.Models.Punjac>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vozaci</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" />
+</head>
+<body>
+
+    <div class="container">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Punjac ID</th>
+                    <th>Vozilo ID</th>
+                    <th>Status</th>
+                    <th>Lokacija X</th>
+                    <th>Lokacija Y</th>
+                    <th>Snaga</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var punjac in ViewBag.punjaci)
+                {
+                    <tr>
+                        <td>@punjac.punjacID</td>
+                        <td>@punjac.voziloID</td>
+                        <td>@punjac.status</td>
+                        <td>@punjac.lokacijaX</td>
+                        <td>@punjac.lokacijaY</td>
+                        <td>@punjac.snaga</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
+
+

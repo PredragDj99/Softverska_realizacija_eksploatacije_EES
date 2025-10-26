@@ -1,0 +1,97 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+<main>
+    <div class="container mt-5">
+        <div class="row">
+
+            <!-- Prijava -->
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h2 class="card-title">🔑 Prijava</h2>
+                        <p class="lead">Ukoliko ste registrovani možete se prijaviti:</p>
+
+                        <form action="~/Home/PrijaviSe" method="post" class="mt-3">
+                            <div class="form-group">
+                                <label for="korisnickoImePrijava">Korisničko ime:</label>
+                                <input type="text" class="form-control" id="korisnickoImePrijava" name="korisnickoImePrijava" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Lozinka:</label>
+                                <input type="password" class="form-control" name="lozinkaPrijava" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block mt-3">Prijavi se &raquo;</button>
+                        </form>
+                    </div>
+                </div>
+                <p></p><p>@ViewBag.prijava</p>
+            </div>
+            
+
+            <!-- Registracija -->
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h2 class="card-title">📝 Registracija</h2>
+                        <p class="lead">Ukoliko niste registrovani možete popuniti formu za registraciju:</p>
+
+                        <form action="~/Home/RegistrujSe" method="post" class="mt-3">
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label>Korisničko ime:</label>
+                                    <input type="text" class="form-control" name="korisnickoIme" required>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label>E-mail adresa:</label>
+                                    <input type="email" class="form-control" name="email" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label>Lozinka:</label>
+                                    <input type="password" class="form-control" name="lozinka" required>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label>Potvrdi lozinku:</label>
+                                    <input type="password" class="form-control" name="potvrdaLozinke" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label>Ime:</label>
+                                    <input type="text" class="form-control" name="ime" required>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label>Prezime:</label>
+                                    <input type="text" class="form-control" name="prezime" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label>Datum rođenja:</label>
+                                    <input type="date" class="form-control" name="datumRodjenja" onfocus="this.max = new Date(new Date().setFullYear(new Date().getFullYear() - 18)).toISOString().split('T')[0]" required>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label>Adresa:</label>
+                                    <input type="text" class="form-control" name="adresa" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-success btn-block mt-3">Registruj se &raquo;</button>
+
+                            <p></p><p>@ViewBag.uspesno</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
